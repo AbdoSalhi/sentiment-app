@@ -47,3 +47,8 @@ docs/livrable-tp4.txt
 !data/.gitignore
 .dvc-remote/
 mlflow.db-*
+
+# Keep the data directory traversable by the Windows Git backend.
+!data/
+!data/*.dvc
+!data/.gitignore
