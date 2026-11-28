@@ -18,3 +18,5 @@ pyarrow==19.0.1
 PyYAML==6.0.2
 pathspec==0.12.1
 SQLAlchemy==2.0.41
+pygit2==1.16.0
+dulwich==0.22.8
