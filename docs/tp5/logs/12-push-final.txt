@@ -1,0 +1,4 @@
+> C:\Users\tahab\Desktop\Studies\Dep d'app intelligentes\TP5 Project\sentiment-app-main\.venv\Scripts\python.exe -m dvc push --remote monstockage
+5 files pushed
+
+code de retour : 0

@@ -1,0 +1,4 @@
+> git check-ignore --no-index data/demo_reviews.csv
+data/demo_reviews.csv
+
+code de retour : 0

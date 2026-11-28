@@ -1,0 +1,12 @@
+> C:\Users\tahab\Desktop\Studies\Dep d'app intelligentes\TP5 Project\sentiment-app-main\.venv\Scripts\python.exe -m dvc dag
++---------+  
+| prepare |  
++---------+  
+      *      
+      *      
+      *      
+ +-------+   
+ | train |   
+ +-------+   
+
+code de retour : 0

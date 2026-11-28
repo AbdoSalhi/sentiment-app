@@ -1,0 +1,6 @@
+> C:\Users\tahab\Desktop\Studies\Dep d'app intelligentes\TP5 Project\sentiment-app-main\.venv\Scripts\python.exe -m dvc repro
+Stage 'prepare' didn't change, skipping
+Stage 'train' didn't change, skipping
+Data and pipelines are up to date.
+
+code de retour : 0

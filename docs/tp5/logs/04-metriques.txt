@@ -1,0 +1,5 @@
+> C:\Users\tahab\Desktop\Studies\Dep d'app intelligentes\TP5 Project\sentiment-app-main\.venv\Scripts\python.exe -m dvc metrics show
+Path                 accuracy    date        f1_macro    n_test    n_train    recall_negative    run_id                            source
+models\metrics.json  0.8493      2026-11-28  0.8492      73        217        0.8649             9a672460968443c8a1367768f74f1904  demo
+
+code de retour : 0

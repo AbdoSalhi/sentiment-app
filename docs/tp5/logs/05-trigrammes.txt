@@ -1,0 +1,30 @@
+> C:\Users\tahab\Desktop\Studies\Dep d'app intelligentes\TP5 Project\sentiment-app-main\.venv\Scripts\python.exe -m dvc exp run --name trigrammes --set-param train.ngram_max=3
+Reproducing experiment 'trigrammes'
+'data\demo_reviews.csv.dvc' didn't change, skipping
+Stage 'prepare' didn't change, skipping
+Running stage 'train':
+> python src/train.py
+
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]
+Downloading artifacts:  14%|█▍        | 1/7 [00:00<?, ?it/s]
+Downloading artifacts:  29%|██▊       | 2/7 [00:00<?, ?it/s]
+Downloading artifacts:  43%|████▎     | 3/7 [00:00<?, ?it/s]
+Downloading artifacts:  57%|█████▋    | 4/7 [00:00<?, ?it/s]
+Downloading artifacts:  71%|███████▏  | 5/7 [00:00<?, ?it/s]
+Downloading artifacts:  86%|████████▌ | 6/7 [00:00<?, ?it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<?, ?it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<?, ?it/s]
+2026/11/28 10:57:00 WARNING mlflow.models.model: Failed to validate serving input example {
+  "inputs": [
+    "Emballage soign\u00e9 et finitions propres.",
+    "Notice incompr\u00e9hensible et pi\u00e8ces manquantes, vraiment."
+  ]
+}. Alternatively, you can avoid passing input example and pass model signature instead when logging the model. To ensure the input example is valid prior to serving, please try calling `mlflow.models.validate_serving_input` on the model uri and serving input example. A serving input example can be generated from model input example using `mlflow.models.convert_input_example_to_serving_input` function.
+Got error: 'int' object has no attribute 'lower'
+F1 macro (test) : 0.8763 | run MLflow : b4621409d8444b5b8a4aa8a83229bd8b
+Updating lock file 'dvc.lock'
+
+Ran experiment(s): trigrammes
+Experiment results have been applied to your workspace.
+
+code de retour : 0

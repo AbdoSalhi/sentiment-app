@@ -1,0 +1,8 @@
+> git commit -m Initialisation DVC et règles de suivi TP5
+[main b8da8cd] Initialisation DVC et règles de suivi TP5
+ 4 files changed, 16 insertions(+)
+ create mode 100644 .dvc/.gitignore
+ create mode 100644 .dvc/config
+ create mode 100644 .dvcignore
+
+code de retour : 0

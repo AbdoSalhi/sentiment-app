@@ -1,0 +1,5 @@
+sentiment : version 1
+champion : 1
+run : b4621409d8444b5b8a4aa8a83229bd8b
+F1 macro : 0.8763
+Prédictions sklearn et pyfunc vérifiées.

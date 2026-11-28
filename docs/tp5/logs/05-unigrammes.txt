@@ -1,0 +1,34 @@
+> C:\Users\tahab\Desktop\Studies\Dep d'app intelligentes\TP5 Project\sentiment-app-main\.venv\Scripts\python.exe -m dvc exp run --name unigrammes --set-param train.ngram_max=1
+Reproducing experiment 'unigrammes'
+'data\demo_reviews.csv.dvc' didn't change, skipping
+Running stage 'prepare':
+> python src/prepare.py
+train : 217 avis, test : 73 avis -> C:\Users\tahab\Desktop\Studies\Dep d'app intelligentes\TP5 Project\sentiment-app-main\data\prepared
+Updating lock file 'dvc.lock'
+
+Running stage 'train':
+> python src/train.py
+
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]
+Downloading artifacts:  14%|█▍        | 1/7 [00:00<?, ?it/s]
+Downloading artifacts:  29%|██▊       | 2/7 [00:00<00:00, 3167.90it/s]
+Downloading artifacts:  43%|████▎     | 3/7 [00:00<00:00, 4751.85it/s]
+Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00, 6335.81it/s]
+Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00, 7919.76it/s]
+Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00, 9503.71it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 11087.66it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 11087.66it/s]
+2026/11/28 10:56:39 WARNING mlflow.models.model: Failed to validate serving input example {
+  "inputs": [
+    "Emballage soign\u00e9 et finitions propres.",
+    "Notice incompr\u00e9hensible et pi\u00e8ces manquantes, vraiment."
+  ]
+}. Alternatively, you can avoid passing input example and pass model signature instead when logging the model. To ensure the input example is valid prior to serving, please try calling `mlflow.models.validate_serving_input` on the model uri and serving input example. A serving input example can be generated from model input example using `mlflow.models.convert_input_example_to_serving_input` function.
+Got error: 'int' object has no attribute 'lower'
+F1 macro (test) : 0.8353 | run MLflow : 78a704e3aaa9450a943304083e1374c6
+Updating lock file 'dvc.lock'
+
+Ran experiment(s): unigrammes
+Experiment results have been applied to your workspace.
+
+code de retour : 0

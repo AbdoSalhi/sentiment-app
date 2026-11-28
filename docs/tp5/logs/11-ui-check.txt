@@ -1,0 +1,5 @@
+Interface MLflow 2.22.2 vérifiée dans le navigateur.
+Expérience sentiment-app; run trigrammes terminé.
+ngram_max=3, min_df=2, F1 macro=0.8763.
+Registre sentiment : version 1, alias champion.
+http://127.0.0.1:5000

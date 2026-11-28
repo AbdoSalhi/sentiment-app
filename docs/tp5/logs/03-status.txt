@@ -1,0 +1,6 @@
+> C:\Users\tahab\Desktop\Studies\Dep d'app intelligentes\TP5 Project\sentiment-app-main\.venv\Scripts\python.exe -m dvc status -c
+WARNING: Output 'data\prepared'(stage: 'prepare') is missing version info. Cache for it will not be collected. Use `dvc repro` to get your pipeline up to date.
+WARNING: Output 'models\sentiment.joblib'(stage: 'train') is missing version info. Cache for it will not be collected. Use `dvc repro` to get your pipeline up to date.
+Cache and remote 'monstockage' are in sync.
+
+code de retour : 0

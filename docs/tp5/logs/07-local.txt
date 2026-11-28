@@ -1,0 +1,6 @@
+> C:\Users\tahab\Desktop\Studies\Dep d'app intelligentes\TP5 Project\sentiment-app-main\.venv\Scripts\python.exe src/predict.py Le film est excellent, je recommande. Le service est décevant. Service impeccable au début mais finalement produit cassé à l’arrivée.
+positive	Le film est excellent, je recommande.
+positive	Le service est décevant.
+negative	Service impeccable au début mais finalement produit cassé à l’arrivée.
+
+code de retour : 0

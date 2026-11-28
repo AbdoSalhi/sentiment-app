@@ -1,0 +1,68 @@
+........................................................................ [ 43%]
+...........................x.....x...........x.......................... [ 87%]
+....................                                                     [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:37
+  C:\Users\tahab\Desktop\Studies\Dep d'app intelligentes\TP5 Project\sentiment-app-main\.venv\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+.venv\Lib\site-packages\mlflow\utils\pydantic_utils.py:33
+  C:\Users\tahab\Desktop\Studies\Dep d'app intelligentes\TP5 Project\sentiment-app-main\.venv\Lib\site-packages\mlflow\utils\pydantic_utils.py:33: PydanticDeprecatedSince212: Using `@model_validator` with mode='after' on a classmethod is deprecated. Instead, use an instance method. See the documentation at https://pydantic.dev/docs/validation/2.14/concepts/validators/#model-after-validator. Deprecated in Pydantic V2.12 to be removed in V3.0.
+    return pydantic_model_validator(mode=mode)(func)
+
+.venv\Lib\site-packages\mlflow\gateway\config.py:454
+  C:\Users\tahab\Desktop\Studies\Dep d'app intelligentes\TP5 Project\sentiment-app-main\.venv\Lib\site-packages\mlflow\gateway\config.py:454: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class Route(ConfigModel):
+
+tests/test_interface.py::test_fichier_et_telechargement
+  C:\Users\tahab\Desktop\Studies\Dep d'app intelligentes\TP5 Project\sentiment-app-main\.venv\Lib\site-packages\streamlit\elements\vega_charts.py:358: AltairDeprecationWarning: 
+  Deprecated since `altair=5.5.0`. Use altair.theme instead.
+  Most cases require only the following change:
+  
+      # Deprecated
+      alt.themes.enable('quartz')
+  
+      # Updated
+      alt.theme.enable('quartz')
+  
+  If your code registers a theme, make the following change:
+  
+      # Deprecated
+      def custom_theme():
+          return {'height': 400, 'width': 700}
+      alt.themes.register('theme_name', custom_theme)
+      alt.themes.enable('theme_name')
+  
+      # Updated
+      @alt.theme.register('theme_name', enable=True)
+      def custom_theme():
+          return alt.theme.ThemeConfig(
+              {'height': 400, 'width': 700}
+          )
+  
+  See the updated User Guide for further details:
+      https://altair-viz.github.io/user_guide/api.html#theme
+      https://altair-viz.github.io/user_guide/customization.html#chart-themes
+    with alt.themes.enable("none") if alt.themes.active == "default" else nullcontext():  # type: ignore[attr-defined,unused-ignore]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+
+---------- coverage: platform win32, python 3.11.3-final-0 -----------
+Name              Stmts   Miss  Cover   Missing
+-----------------------------------------------
+api\__init__.py       0      0   100%
+api\main.py          64      0   100%
+api\model.py         22      0   100%
+api\schemas.py       17      0   100%
+api\securite.py      29      0   100%
+api\v1.py            33      0   100%
+-----------------------------------------------
+TOTAL               165      0   100%
+
+Required test coverage of 95% reached. Total coverage: 100.00%
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_paquet.py:12: paquet non installé : lancer scripts/verifier_livrable.py
+XFAIL tests/test_jeu_or.py::test_avis[avis-02] - TP5, split 217/73 : négation et batterie hors vocabulaire; prédit POSITIVE malgré NEGATIVE attendu.
+XFAIL tests/test_jeu_or.py::test_avis[avis-08] - Avis de restaurant hors domaine : les termes positifs de la décoration dominent les critiques des plats (POSITIVE 0.6535).
+XFAIL tests/test_jeu_or.py::test_avis[avis-20] - Avis mitigé : le prix raisonnable domine les défauts des matériaux et de la finition (POSITIVE 0.6359).
+161 passed, 1 skipped, 3 xfailed, 4 warnings in 18.19s

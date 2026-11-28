@@ -52,3 +52,7 @@ mlflow.db-*
 !data/
 !data/*.dvc
 !data/.gitignore
+
+# Fichiers temporaires de rendu du compte rendu
+docs/tp5/tp5-page-*.png
+docs/tp5/*.log

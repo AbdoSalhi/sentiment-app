@@ -1,0 +1,6 @@
+> git commit -m Données de démonstration versionnées avec DVC
+[main fb4a67e] Données de démonstration versionnées avec DVC
+ 1 file changed, 5 insertions(+)
+ create mode 100644 data/demo_reviews.csv.dvc
+
+code de retour : 0

@@ -1,0 +1,4 @@
+Refusé : F1 0.8763 < seuil 0.9 (run b4621409d8444b5b8a4aa8a83229bd8b)
+
+code de retour : 1
+Alias inchangé; aucune nouvelle version.

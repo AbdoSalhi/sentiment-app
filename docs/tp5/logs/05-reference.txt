@@ -1,0 +1,35 @@
+> C:\Users\tahab\Desktop\Studies\Dep d'app intelligentes\TP5 Project\sentiment-app-main\.venv\Scripts\python.exe -m dvc repro
+'data\demo_reviews.csv.dvc' didn't change, skipping
+Stage 'prepare' didn't change, skipping
+Running stage 'train':
+> python src/train.py
+
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]
+Downloading artifacts:  14%|█▍        | 1/7 [00:00<00:00, 994.85it/s]
+Downloading artifacts:  29%|██▊       | 2/7 [00:00<00:00, 1989.71it/s]
+Downloading artifacts:  43%|████▎     | 3/7 [00:00<00:00, 2984.56it/s]
+Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00, 3979.42it/s]
+Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00, 4974.27it/s]
+Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00, 5969.12it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 6963.98it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 6963.98it/s]
+2026/11/28 10:57:20 WARNING mlflow.models.model: Failed to validate serving input example {
+  "inputs": [
+    "Emballage soign\u00e9 et finitions propres.",
+    "Notice incompr\u00e9hensible et pi\u00e8ces manquantes, vraiment."
+  ]
+}. Alternatively, you can avoid passing input example and pass model signature instead when logging the model. To ensure the input example is valid prior to serving, please try calling `mlflow.models.validate_serving_input` on the model uri and serving input example. A serving input example can be generated from model input example using `mlflow.models.convert_input_example_to_serving_input` function.
+Got error: 'int' object has no attribute 'lower'
+F1 macro (test) : 0.8492 | run MLflow : 181d7f33a3834460a6d69766fcc70ae0
+Updating lock file 'dvc.lock'
+
+To track the changes with git, run:
+
+	git add dvc.lock
+
+To enable auto staging, run:
+
+	dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+
+code de retour : 0

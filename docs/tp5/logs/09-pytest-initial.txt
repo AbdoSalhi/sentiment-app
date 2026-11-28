@@ -1,0 +1,438 @@
+> C:\Users\tahab\Desktop\Studies\Dep d'app intelligentes\TP5 Project\sentiment-app-main\.venv\Scripts\python.exe -m pytest -q
+....................F.................................................F. [ 43%]
+.E.........F...F...........F.....x...........xF............F..........E. [ 87%]
+....F...............                                                     [100%]
+=================================== ERRORS ====================================
+________________ ERROR at setup of test_demarrage_sans_modele _________________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_and_report.<locals>.<lambda> at 0x000001F097ECA700>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: Callable[[], TResult],
+        when: Literal["collect", "setup", "call", "teardown"],
+        reraise: type[BaseException] | tuple[type[BaseException], ...] | None = None,
+    ) -> CallInfo[TResult]:
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :type func: Callable[[], _pytest.runner.TResult]
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: TResult | None = func()
+
+.venv\Lib\site-packages\_pytest\runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\_pytest\runner.py:242: in <lambda>
+    lambda: runtest_hook(item=item, **kwds), when=when, reraise=reraise
+.venv\Lib\site-packages\pluggy\_caller.py:197: in __call__
+    return self._hookexec(
+.venv\Lib\site-packages\pluggy\_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+.venv\Lib\site-packages\_pytest\unraisableexception.py:90: in pytest_runtest_setup
+    yield from unraisable_exception_runtest_hook()
+.venv\Lib\site-packages\_pytest\unraisableexception.py:70: in unraisable_exception_runtest_hook
+    yield
+.venv\Lib\site-packages\_pytest\logging.py:840: in pytest_runtest_setup
+    yield from self._runtest_for(item, "setup")
+.venv\Lib\site-packages\_pytest\logging.py:829: in _runtest_for
+    yield
+.venv\Lib\site-packages\_pytest\capture.py:893: in pytest_runtest_setup
+    return (yield)
+.venv\Lib\site-packages\_pytest\threadexception.py:87: in pytest_runtest_setup
+    yield from thread_exception_runtest_hook()
+.venv\Lib\site-packages\_pytest\threadexception.py:68: in thread_exception_runtest_hook
+    yield
+.venv\Lib\site-packages\_pytest\runner.py:160: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+.venv\Lib\site-packages\_pytest\runner.py:514: in setup
+    col.setup()
+.venv\Lib\site-packages\_pytest\python.py:1630: in setup
+    self._request._fillfixtures()
+.venv\Lib\site-packages\_pytest\fixtures.py:697: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+.venv\Lib\site-packages\_pytest\fixtures.py:532: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+.venv\Lib\site-packages\_pytest\fixtures.py:617: in _get_active_fixturedef
+    fixturedef.execute(request=subrequest)
+.venv\Lib\site-packages\_pytest\fixtures.py:1091: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+.venv\Lib\site-packages\pluggy\_caller.py:197: in __call__
+    return self._hookexec(
+.venv\Lib\site-packages\pluggy\_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+.venv\Lib\site-packages\pluggy\_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+.venv\Lib\site-packages\pluggy\_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+.venv\Lib\site-packages\_pytest\setuponly.py:36: in pytest_fixture_setup
+    return (yield)
+.venv\Lib\site-packages\_pytest\fixtures.py:1140: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+.venv\Lib\site-packages\_pytest\fixtures.py:891: in call_fixture_func
+    fixture_result = next(generator)
+.venv\Lib\site-packages\_pytest\tmpdir.py:265: in tmp_path
+    path = _mk_tmp(request, tmp_path_factory)
+.venv\Lib\site-packages\_pytest\tmpdir.py:252: in _mk_tmp
+    return factory.mktemp(name, numbered=True)
+.venv\Lib\site-packages\_pytest\tmpdir.py:131: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+.venv\Lib\site-packages\_pytest\tmpdir.py:112: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+.venv\Lib\site-packages\_pytest\tmpdir.py:187: in getbasetemp
+    basetemp = make_numbered_dir_with_cleanup(
+.venv\Lib\site-packages\_pytest\pathlib.py:407: in make_numbered_dir_with_cleanup
+    raise e
+.venv\Lib\site-packages\_pytest\pathlib.py:388: in make_numbered_dir_with_cleanup
+    p = make_numbered_dir(root, prefix, mode)
+.venv\Lib\site-packages\_pytest\pathlib.py:229: in make_numbered_dir
+    max_existing = max(map(parse_num, find_suffixes(root, prefix)), default=-1)
+.venv\Lib\site-packages\_pytest\pathlib.py:188: in extract_suffixes
+    for entry in iter:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/tahab/AppData/Local/Temp/pytest-of-tahab')
+prefix = 'pytest-'
+
+    def find_prefixed(root: Path, prefix: str) -> Iterator[os.DirEntry[str]]:
+        """Find all elements in root that begin with the prefix, case-insensitive."""
+        l_prefix = prefix.lower()
+>       for x in os.scandir(root):
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\tahab\\AppData\\Local\\Temp\\pytest-of-tahab'
+
+.venv\Lib\site-packages\_pytest\pathlib.py:176: PermissionError
+____________ ERROR at setup of test_refus_ne_modifie_pas_registre _____________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_and_report.<locals>.<lambda> at 0x000001F0B269D4E0>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: Callable[[], TResult],
+        when: Literal["collect", "setup", "call", "teardown"],
+        reraise: type[BaseException] | tuple[type[BaseException], ...] | None = None,
+    ) -> CallInfo[TResult]:
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :type func: Callable[[], _pytest.runner.TResult]
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: TResult | None = func()
+
+.venv\Lib\site-packages\_pytest\runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\_pytest\runner.py:242: in <lambda>
+    lambda: runtest_hook(item=item, **kwds), when=when, reraise=reraise
+.venv\Lib\site-packages\pluggy\_caller.py:197: in __call__
+    return self._hookexec(
+.venv\Lib\site-packages\pluggy\_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+.venv\Lib\site-packages\_pytest\unraisableexception.py:90: in pytest_runtest_setup
+    yield from unraisable_exception_runtest_hook()
+.venv\Lib\site-packages\_pytest\unraisableexception.py:70: in unraisable_exception_runtest_hook
+    yield
+.venv\Lib\site-packages\_pytest\logging.py:840: in pytest_runtest_setup
+    yield from self._runtest_for(item, "setup")
+.venv\Lib\site-packages\_pytest\logging.py:829: in _runtest_for
+    yield
+.venv\Lib\site-packages\_pytest\capture.py:893: in pytest_runtest_setup
+    return (yield)
+.venv\Lib\site-packages\_pytest\threadexception.py:87: in pytest_runtest_setup
+    yield from thread_exception_runtest_hook()
+.venv\Lib\site-packages\_pytest\threadexception.py:68: in thread_exception_runtest_hook
+    yield
+.venv\Lib\site-packages\_pytest\runner.py:160: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+.venv\Lib\site-packages\_pytest\runner.py:514: in setup
+    col.setup()
+.venv\Lib\site-packages\_pytest\python.py:1630: in setup
+    self._request._fillfixtures()
+.venv\Lib\site-packages\_pytest\fixtures.py:697: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+.venv\Lib\site-packages\_pytest\fixtures.py:532: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+.venv\Lib\site-packages\_pytest\fixtures.py:617: in _get_active_fixturedef
+    fixturedef.execute(request=subrequest)
+.venv\Lib\site-packages\_pytest\fixtures.py:1091: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+.venv\Lib\site-packages\pluggy\_caller.py:197: in __call__
+    return self._hookexec(
+.venv\Lib\site-packages\pluggy\_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+.venv\Lib\site-packages\pluggy\_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+.venv\Lib\site-packages\pluggy\_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+.venv\Lib\site-packages\_pytest\setuponly.py:36: in pytest_fixture_setup
+    return (yield)
+.venv\Lib\site-packages\_pytest\fixtures.py:1140: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+.venv\Lib\site-packages\_pytest\fixtures.py:891: in call_fixture_func
+    fixture_result = next(generator)
+.venv\Lib\site-packages\_pytest\tmpdir.py:265: in tmp_path
+    path = _mk_tmp(request, tmp_path_factory)
+.venv\Lib\site-packages\_pytest\tmpdir.py:252: in _mk_tmp
+    return factory.mktemp(name, numbered=True)
+.venv\Lib\site-packages\_pytest\tmpdir.py:131: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+.venv\Lib\site-packages\_pytest\tmpdir.py:112: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+.venv\Lib\site-packages\_pytest\tmpdir.py:187: in getbasetemp
+    basetemp = make_numbered_dir_with_cleanup(
+.venv\Lib\site-packages\_pytest\pathlib.py:407: in make_numbered_dir_with_cleanup
+    raise e
+.venv\Lib\site-packages\_pytest\pathlib.py:388: in make_numbered_dir_with_cleanup
+    p = make_numbered_dir(root, prefix, mode)
+.venv\Lib\site-packages\_pytest\pathlib.py:229: in make_numbered_dir
+    max_existing = max(map(parse_num, find_suffixes(root, prefix)), default=-1)
+.venv\Lib\site-packages\_pytest\pathlib.py:188: in extract_suffixes
+    for entry in iter:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/tahab/AppData/Local/Temp/pytest-of-tahab')
+prefix = 'pytest-'
+
+    def find_prefixed(root: Path, prefix: str) -> Iterator[os.DirEntry[str]]:
+        """Find all elements in root that begin with the prefix, case-insensitive."""
+        l_prefix = prefix.lower()
+>       for x in os.scandir(root):
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\tahab\\AppData\\Local\\Temp\\pytest-of-tahab'
+
+.venv\Lib\site-packages\_pytest\pathlib.py:176: PermissionError
+================================== FAILURES ===================================
+_______________________________ test_abstention _______________________________
+
+session = <starlette.testclient.TestClient object at 0x000001F0B13CD190>
+
+    def test_abstention(session):
+        result = client.predire(session, "xqzvb wlkptr grombu")
+        assert result.ok and result.label == "INDETERMINE"
+>       assert result.score == 0.5162
+E       AssertionError: assert 0.5163 == 0.5162
+E        +  where 0.5163 = Reponse(ok=True, label='INDETERMINE', score=0.5163, message='').score
+
+tests\test_client.py:39: AssertionError
+_______________________ test_each_member_has_committed ________________________
+
+git_root = WindowsPath("C:/Users/tahab/Desktop/Studies/Dep d'app intelligentes/TP5 Project/sentiment-app-main")
+
+    def test_each_member_has_committed(git_root: Path):
+        out = _git(git_root, "shortlog", "-sn", "--all")
+        authors = [line.split("\t", 1)[1].strip() for line in out.splitlines() if "\t" in line]
+>       assert len(authors) >= MIN_AUTHORS, (
+            f"{len(authors)} auteur(s) de commits, {MIN_AUTHORS} attendus (un par membre du binôme) : {authors}"
+        )
+E       AssertionError: 1 auteur(s) de commits, 2 attendus (un par membre du binôme) : ['Taha']
+E       assert 1 >= 2
+E        +  where 1 = len(['Taha'])
+
+tests\test_git_history.py:36: AssertionError
+_______________________________ test_polarites ________________________________
+
+page = AppTest(
+    _script_path="C:\\Users\\tahab\\Desktop\\Studies\\Dep d'app intelligentes\\TP5 Project\\sentiment-app-mai...SpecialBlock(
+            type='sidebar'
+        ),
+        2: SpecialBlock(
+            type='event'
+        )
+    }
+)
+
+    def test_polarites(page):
+        for text, label, score in (
+            ("Livraison rapide, produit conforme, très satisfait", "Avis positif", "78%"),
+            ("Produit cassé et service injoignable, à fuir", "Avis négatif", "75%"),
+        ):
+            page.run()
+            page.text_area[0].input(text)
+            page.button[0].click().run()
+            assert not page.exception
+            assert page.metric[0].label == label
+>           assert page.metric[0].value == score
+E           AssertionError: assert '77%' == '78%'
+E             
+E             - 78%
+E             + 77%
+
+tests\test_interface.py:45: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+2026-11-28 10:58:12.193 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+---------------------------- Captured stderr call -----------------------------
+2026-11-28 10:58:12.677 2 clé(s) d'API configurée(s)
+2026-11-28 10:58:12.677 Modèle chargé avec succès : tfidf-logreg (TP2, models/sentiment.joblib)
+2026-11-28 10:58:12.696 2 clé(s) d'API configurée(s)
+2026-11-28 10:58:12.696 Modèle chargé avec succès : tfidf-logreg (TP2, models/sentiment.joblib)
+_______________________ test_fichier_et_telechargement ________________________
+
+page = AppTest(
+    _script_path="C:\\Users\\tahab\\Desktop\\Studies\\Dep d'app intelligentes\\TP5 Project\\sentiment-app-mai...SpecialBlock(
+            type='sidebar'
+        ),
+        2: SpecialBlock(
+            type='event'
+        )
+    }
+)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F0B1EC6850>
+
+    def test_fichier_et_telechargement(page, monkeypatch):
+        contents = (ROOT / "data" / "avis_exemple.csv").read_bytes()
+        monkeypatch.setattr(st, "file_uploader", lambda *args, **kwargs: io.BytesIO(contents))
+        download = st.download_button
+        exported = {}
+    
+        def capture(*args, **kwargs):
+            exported["data"] = args[1]
+            exported["filename"] = kwargs["file_name"]
+            return download(*args, **kwargs)
+    
+        monkeypatch.setattr(st, "download_button", capture)
+        page.run()
+        assert not page.exception
+        table = page.dataframe[0].value
+        assert len(table) == 6
+        assert list(table.columns) == ["text", "verdict", "confiance"]
+        assert json.loads(page.json[0].value) == {"INDETERMINE": 1, "NEGATIVE": 2, "POSITIVE": 3}
+        assert len(page.get("download_button")) == 1
+>       assert len(page.get("arrow_vega_lite_chart")) == 2
+E       assert 0 == 2
+E        +  where 0 = len([])
+E        +    where [] = get('arrow_vega_lite_chart')
+E        +      where get = AppTest(\n    _script_path="C:\\Users\\tahab\\Desktop\\Studies\\Dep d'app intelligentes\\TP5 Project\\sentiment-app-mai...SpecialBlock(\n            type='sidebar'\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n).get
+
+tests\test_interface.py:101: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+2026-11-28 10:58:14.263 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+---------------------------- Captured stderr call -----------------------------
+2026-11-28 10:58:14.755 2 clé(s) d'API configurée(s)
+2026-11-28 10:58:14.755 Modèle chargé avec succès : tfidf-logreg (TP2, models/sentiment.joblib)
+2026-11-28 10:58:14.787 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+_____________________________ test_avis[avis-02] ______________________________
+
+classifier = <api.model.SentimentClassifier object at 0x000001F0B1AEDA50>
+row = {'attendu': 'NEGATIVE', 'difficulte': '', 'erreur_connue': '', 'text': 'La batterie ne tient pas la charge et le téléphone chauffe beaucoup.'}
+
+    @pytest.mark.parametrize(
+        "row",
+        [
+            pytest.param(
+                row,
+                id=f"avis-{number:02d}",
+                marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason=row["erreur_connue"])
+                if row["erreur_connue"].strip() else (),
+            )
+            for number, row in enumerate(ROWS, 1)
+        ],
+    )
+    def test_avis(classifier, row):
+        result = classifier.predict(row["text"])
+>       assert result["label"] in {row["attendu"], "INDETERMINE"}
+E       AssertionError: assert 'POSITIVE' in {'INDETERMINE', 'NEGATIVE'}
+
+tests\test_jeu_or.py:45: AssertionError
+_____________________________ test_bilan_coherent _____________________________
+
+classifier = <api.model.SentimentClassifier object at 0x000001F0B1AEDA50>
+
+    def test_bilan_coherent(classifier):
+        labels = [classifier.predict(row["text"])["label"] for row in ROWS]
+        abstentions = sum(label == "INDETERMINE" for label in labels)
+        correct = sum(label == row["attendu"] for label, row in zip(labels, ROWS, strict=True))
+        errors = sum(label not in {row["attendu"], "INDETERMINE"} for label, row in zip(labels, ROWS, strict=True))
+        assert correct + abstentions + errors == 20
+>       assert all(row["erreur_connue"].strip() for label, row in zip(labels, ROWS, strict=True) if label not in {row["attendu"], "INDETERMINE"})
+E       assert False
+E        +  where False = all(<generator object test_bilan_coherent.<locals>.<genexpr> at 0x000001F0B26EDD20>)
+
+tests\test_jeu_or.py:54: AssertionError
+_________________________ test_f1_au_dessus_du_seuil __________________________
+
+    def test_f1_au_dessus_du_seuil():
+        metriques = lire_metriques()
+        f1 = metriques["f1_macro"]
+>       assert f1 >= SEUIL_F1, f"F1 macro {f1} sous le seuil {SEUIL_F1} : réentraînez ou améliorez le modèle"
+E       AssertionError: F1 macro 0.8492 sous le seuil 0.85 : réentraînez ou améliorez le modèle
+E       assert 0.8492 >= 0.85
+
+tests\test_model.py:45: AssertionError
+_________________________________ test_roles __________________________________
+
+session = <starlette.testclient.TestClient object at 0x000001F0B3B54650>
+
+    def test_roles(session):
+        assert session.get("/v1/modele").status_code == 401
+        r = session.get("/v1/modele", headers=CLIENT)
+        assert r.status_code == 403
+        assert r.json()["erreur"]["code"] == "ACCES_REFUSE"
+        r = session.get("/v1/modele", headers=ADMIN)
+        assert r.status_code == 200
+        assert r.json()["seuil_abstention"] == 0.6
+>       assert r.json()["metrics"]["f1_macro"] >= 0.85
+E       assert 0.8492 >= 0.85
+
+tests\test_v1.py:41: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+2026-11-28 10:58:22.852 2 clé(s) d'API configurée(s)
+2026-11-28 10:58:22.853 Modèle chargé avec succès : tfidf-logreg (TP2, models/sentiment.joblib)
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:37
+  C:\Users\tahab\Desktop\Studies\Dep d'app intelligentes\TP5 Project\sentiment-app-main\.venv\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+.venv\Lib\site-packages\mlflow\utils\pydantic_utils.py:33
+  C:\Users\tahab\Desktop\Studies\Dep d'app intelligentes\TP5 Project\sentiment-app-main\.venv\Lib\site-packages\mlflow\utils\pydantic_utils.py:33: PydanticDeprecatedSince212: Using `@model_validator` with mode='after' on a classmethod is deprecated. Instead, use an instance method. See the documentation at https://pydantic.dev/docs/validation/2.14/concepts/validators/#model-after-validator. Deprecated in Pydantic V2.12 to be removed in V3.0.
+    return pydantic_model_validator(mode=mode)(func)
+
+.venv\Lib\site-packages\mlflow\gateway\config.py:454
+  C:\Users\tahab\Desktop\Studies\Dep d'app intelligentes\TP5 Project\sentiment-app-main\.venv\Lib\site-packages\mlflow\gateway\config.py:454: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class Route(ConfigModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_paquet.py:12: paquet non installé : lancer scripts/verifier_livrable.py
+XFAIL tests/test_jeu_or.py::test_avis[avis-08] - Avis de restaurant hors domaine : les termes positifs de la décoration dominent les critiques des plats (POSITIVE 0.6535).
+XFAIL tests/test_jeu_or.py::test_avis[avis-20] - Avis mitigé : le prix raisonnable domine les défauts des matériaux et de la finition (POSITIVE 0.6359).
+ERROR tests/test_integration.py::test_demarrage_sans_modele - PermissionError...
+ERROR tests/test_tp5.py::test_refus_ne_modifie_pas_registre - PermissionError...
+FAILED tests/test_client.py::test_abstention - AssertionError: assert 0.5163 ...
+FAILED tests/test_git_history.py::test_each_member_has_committed - AssertionE...
+FAILED tests/test_interface.py::test_polarites - AssertionError: assert '77%'...
+FAILED tests/test_interface.py::test_fichier_et_telechargement - assert 0 == 2
+FAILED tests/test_jeu_or.py::test_avis[avis-02] - AssertionError: assert 'POS...
+FAILED tests/test_jeu_or.py::test_bilan_coherent - assert False
+FAILED tests/test_model.py::test_f1_au_dessus_du_seuil - AssertionError: F1 m...
+FAILED tests/test_v1.py::test_roles - assert 0.8492 >= 0.85
+8 failed, 152 passed, 1 skipped, 2 xfailed, 3 warnings, 2 errors in 20.29s
+
+code de retour : 1

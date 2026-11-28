@@ -1,0 +1,5 @@
+> git ls-files .dvc
+.dvc/.gitignore
+.dvc/config
+
+code de retour : 0

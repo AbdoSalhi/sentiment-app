@@ -1,0 +1,4 @@
+> git add src dvc.yaml dvc.lock params.yaml requirements.txt requirements-tp5.txt MLproject python_env.yaml models/metrics.json
+warning: in the working copy of 'src/train_tp2.py', LF will be replaced by CRLF the next time Git touches it
+
+code de retour : 0

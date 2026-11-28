@@ -1,0 +1,6 @@
+> C:\Users\tahab\Desktop\Studies\Dep d'app intelligentes\TP5 Project\sentiment-app-main\.venv\Scripts\python.exe -c import sys,numpy,pandas,sklearn,mlflow,dvc,pyarrow; print(sys.version); print('ok'); print('sqlite:///mlflow.db')
+3.11.3 (tags/v3.11.3:f3909b8, Apr  4 2023, 23:49:59) [MSC v.1934 64 bit (AMD64)]
+ok
+sqlite:///mlflow.db
+
+code de retour : 0

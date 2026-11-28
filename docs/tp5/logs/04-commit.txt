@@ -1,0 +1,15 @@
+> git commit -m Pipeline reproductible et suivi MLflow TP5
+[main a4d3c67] Pipeline reproductible et suivi MLflow TP5
+ 15 files changed, 398 insertions(+), 91 deletions(-)
+ create mode 100644 MLproject
+ create mode 100644 dvc.lock
+ create mode 100644 dvc.yaml
+ create mode 100644 params.yaml
+ create mode 100644 python_env.yaml
+ create mode 100644 requirements-tp5.txt
+ create mode 100644 src/prepare.py
+ create mode 100644 src/promote.py
+ create mode 100644 src/tracking.py
+ create mode 100644 src/train_tp2.py
+
+code de retour : 0
