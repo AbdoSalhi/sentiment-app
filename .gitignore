@@ -41,3 +41,9 @@ docs/livrable-tp4.txt
 
 .*-temp/
 .test-temp/
+
+# TP5 : pointeurs DVC et stockage local
+!data/*.dvc
+!data/.gitignore
+.dvc-remote/
+mlflow.db-*
