@@ -14,7 +14,7 @@ exécutable absent. Le fichier `requirements-tp5.txt` contient les dépendances 
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -r requirements-tp5.txt
+pip install -r requirements-tp5.lock.txt
 $env:MLFLOW_TRACKING_URI = "sqlite:///mlflow.db"
 # Les données sont déjà suivies et présentes sur le poste.
 dvc pull --remote monstockage
@@ -60,3 +60,15 @@ pas une évaluation sur des avis indépendants.
 
 Compléter l'identité, le groupe, le lien GitHub et la photo dans le compte rendu.
 Aucun dépôt distant n'a été publié automatiquement.
+
+### Vérifications complémentaires
+
+La suite complète compte 161 réussites, un module de paquet ignoré avant installation,
+et trois erreurs de prédiction explicitement attendues dans le jeu indépendant.
+La nouvelle erreur de batterie reste étiquetée NEGATIVE dans la vérité terrain;
+elle est documentée comme limite du modèle, sans modifier les données d'entraînement.
+Les tests de confiance vérifient le contrat et le format, plutôt que des probabilités
+figées pour un ancien découpage. Le seuil vient de `params.yaml`.
+Le contrôle des auteurs utilise `TP_TEAM_SIZE` (1 pour ce TP individuel, 2 pour un binôme).
+Le fichier `requirements-tp5.lock.txt` capture l'environnement Windows réellement testé.
+La CI Linux utilise `requirements-ci.txt`, qui inclut les dépendances TP5.

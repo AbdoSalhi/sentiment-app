@@ -5,7 +5,6 @@ Usage :
   python src/predict.py "Livraison rapide, très satisfait"
   >>> from predict import predict ; predict("texte")
 """
-import sys
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal, Protocol, TypedDict, cast
@@ -61,12 +60,12 @@ def main() -> int:
         try:
             from .tracking import configurer
         except ImportError:
-            from tracking import configurer
+            from tracking import configurer  # type: ignore[no-redef]
         configurer()
         modele = mlflow.sklearn.load_model('models:/sentiment@champion')
     else:
         modele = charger_modele()
-    for texte, label in zip(args.textes, modele.predict(args.textes)):
+    for texte, label in zip(args.textes, modele.predict(args.textes), strict=True):
         print(f'{label}\t{texte}')
     return 0
 

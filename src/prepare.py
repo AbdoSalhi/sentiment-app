@@ -1,5 +1,6 @@
 """Nettoyage et découpage déterministe, sans ajuster le vocabulaire sur le test."""
 from pathlib import Path
+
 import pandas as pd
 import yaml
 from sklearn.model_selection import train_test_split

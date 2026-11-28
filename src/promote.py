@@ -1,9 +1,10 @@
 """Promouvoir le meilleur run terminé, uniquement si le seuil est atteint."""
 from pathlib import Path
+
 import mlflow
-from mlflow import MlflowClient
-from mlflow.exceptions import MlflowException
 import yaml
+from mlflow import MlflowClient
+
 try:
     from .tracking import configurer
 except ImportError:

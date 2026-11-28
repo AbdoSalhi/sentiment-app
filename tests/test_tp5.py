@@ -1,7 +1,7 @@
 """Régressions TP5 : paramètres, séparation, suivi et garde de promotion."""
 import json
-import sys
 from pathlib import Path
+
 import joblib
 import mlflow
 import pandas as pd
@@ -9,10 +9,10 @@ import pytest
 import yaml
 from mlflow import MlflowClient
 
+from src import promote
+from src.train import construire_pipeline
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'src'))
-from train import construire_pipeline
-import promote
 
 @pytest.mark.parametrize('value', [0, -1, -10, 1.5, True])
 def test_refuse_ngram_invalide(value):

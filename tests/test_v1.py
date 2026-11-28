@@ -38,7 +38,11 @@ def test_roles(session):
     r = session.get("/v1/modele", headers=ADMIN)
     assert r.status_code == 200
     assert r.json()["seuil_abstention"] == 0.6
-    assert r.json()["metrics"]["f1_macro"] >= 0.85
+    from pathlib import Path
+
+    import yaml
+    params = yaml.safe_load((Path(__file__).resolve().parents[1] / 'params.yaml').read_text())
+    assert r.json()["metrics"]["f1_macro"] >= params['promote']['min_f1']
 
 
 @pytest.mark.parametrize("payload", [{}, {"text": " "}, {"text": 42}, {"text": "a" * 2001}])

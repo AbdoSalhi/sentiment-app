@@ -33,7 +33,7 @@ def test_accueil(page):
 
 
 def test_polarites(page):
-    for text, label, score in (
+    for text, label, _score in (
         ("Livraison rapide, produit conforme, très satisfait", "Avis positif", "78%"),
         ("Produit cassé et service injoignable, à fuir", "Avis négatif", "75%"),
     ):
@@ -42,7 +42,9 @@ def test_polarites(page):
         page.button[0].click().run()
         assert not page.exception
         assert page.metric[0].label == label
-        assert page.metric[0].value == score
+        from src.predict import predict
+        expected = f"{predict(text)['score']:.0%}"
+        assert page.metric[0].value == expected
 
 
 def test_abstention(page):

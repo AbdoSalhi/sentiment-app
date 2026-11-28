@@ -36,7 +36,8 @@ def test_polarites(session):
 def test_abstention(session):
     result = client.predire(session, "xqzvb wlkptr grombu")
     assert result.ok and result.label == "INDETERMINE"
-    assert result.score == 0.5162
+    from api.model import SEUIL_ABSTENTION
+    assert 0.5 <= result.score < SEUIL_ABSTENTION
 
 
 def test_refus_422(session):

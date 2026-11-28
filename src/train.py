@@ -4,22 +4,25 @@ import json
 import os
 from datetime import date
 from pathlib import Path
+
 import joblib
 import mlflow
 import mlflow.sklearn
+import numpy as np
 import pandas as pd
 import yaml
+from mlflow.models import infer_signature
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import classification_report
 from sklearn.pipeline import Pipeline
-from mlflow.models import infer_signature
+
 try:
     from .tracking import configurer
-    from .train_tp2 import charger
+    from .train_tp2 import charger as charger
 except ImportError:
     from tracking import configurer
-    from train_tp2 import charger
+    from train_tp2 import charger as charger
 
 RACINE = Path(__file__).resolve().parents[1]
 MODELE = RACINE / 'models/sentiment.joblib'
@@ -78,9 +81,9 @@ def main():
         mlflow.log_metrics(metrics)
         mlflow.set_tags({'source': 'dvc-exp' if os.environ.get('DVC_EXP_NAME') else 'python',
                          'dataset': 'demo_reviews', 'n_classes': len(pipeline.classes_)})
-        signature = infer_signature(train['review'].tolist(), pipeline.predict(train['review']))
+        signature = infer_signature(np.asarray(train['review'].tolist()), pipeline.predict(train['review']))
         mlflow.sklearn.log_model(pipeline, 'model', signature=signature,
-                                input_example=train['review'].head(2).tolist())
+                                input_example=np.asarray(train['review'].head(2).tolist()))
         MODELE.parent.mkdir(parents=True, exist_ok=True)
         joblib.dump(pipeline, MODELE)
         METRIQUES.write_text(json.dumps({**metrics, 'source': 'demo',

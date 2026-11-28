@@ -9,11 +9,12 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 RACINE = Path(__file__).resolve().parents[1]
 METRIQUES = RACINE / "models" / "metrics.json"
 MODELE = RACINE / "models" / "sentiment.joblib"
-SEUIL_F1 = 0.85
+SEUIL_F1 = yaml.safe_load((RACINE / 'params.yaml').read_text(encoding='utf-8'))['promote']['min_f1']
 
 sys.path.insert(0, str(RACINE / "src"))
 

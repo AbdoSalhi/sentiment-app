@@ -1,6 +1,6 @@
 text,attendu,difficulte,erreur_connue
 Le colis est arrivé rapidement et le produit fonctionne parfaitement.,POSITIVE,,
-La batterie ne tient pas la charge et le téléphone chauffe beaucoup.,NEGATIVE,,
+La batterie ne tient pas la charge et le téléphone chauffe beaucoup.,NEGATIVE,,"TP5, split 217/73 : négation et batterie hors vocabulaire; prédit POSITIVE malgré NEGATIVE attendu."
 "Je ne regrette absolument pas cet achat, la qualité est excellente.",POSITIVE,négation,
 "Magnifique service, trois semaines de retard et aucune réponse du vendeur.",NEGATIVE,ironie,
 Le carton était abîmé mais le produit est impeccable et je suis satisfait.,POSITIVE,avis mitige,

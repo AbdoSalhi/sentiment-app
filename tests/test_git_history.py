@@ -2,13 +2,15 @@
 
 Ignorés si le dossier n'est pas un dépôt Git (par exemple sur un kit fraîchement décompressé).
 """
+import os
 import shutil
 import subprocess
 from pathlib import Path
 
 import pytest
 
-MIN_AUTHORS = 2  # un binôme : deux auteurs de commits
+# TP5 est individuel par défaut; TP1 en binôme : TP_TEAM_SIZE=2.
+MIN_AUTHORS = int(os.environ.get('TP_TEAM_SIZE', '1'))
 
 
 def _git(root: Path, *args: str) -> str:
