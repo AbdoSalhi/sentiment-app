@@ -1,10 +1,10 @@
 {
+  "f1_macro": 0.8492,
+  "accuracy": 0.8493,
+  "recall_negative": 0.8649,
+  "n_train": 217,
+  "n_test": 73,
   "source": "demo",
-  "date": "2026-11-14",
-  "n_train": 232,
-  "n_test": 58,
-  "f1_macro": 0.879,
-  "accuracy": 0.8793,
-  "recall_negative": 0.931,
-  "seuil_f1": 0.85
+  "date": "2026-11-28",
+  "run_id": "9a672460968443c8a1367768f74f1904"
 }

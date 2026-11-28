@@ -1,0 +1,9 @@
+prepare:
+  test_size: 0.25
+  random_state: 42
+train:
+  ngram_max: 2
+  min_df: 2
+  random_state: 42
+promote:
+  min_f1: 0.80

@@ -29,11 +29,15 @@ def main() -> int:
         raise SystemExit("Modèle absent : lancez d'abord python src/train.py")
     pipeline = joblib.load(MODELE)
 
-    df, source = charger(args.allocine)
-    # Même découpage que l'entraînement : même graine, mêmes proportions
-    _, X_test, _, y_test = train_test_split(
-        df["review"], df["label"], test_size=0.2, random_state=GRAINE, stratify=df["label"]
-    )
+    if args.allocine:
+        df, source = charger(True)
+        _, X_test, _, y_test = train_test_split(
+            df['review'], df['label'], test_size=0.2, random_state=GRAINE, stratify=df['label']
+        )
+    else:
+        import pandas as pd
+        test = pd.read_parquet(RACINE / 'data/prepared/test.parquet')
+        X_test, y_test, source = test['review'], test['label'], 'demo (découpage TP5)'
     y_pred = pipeline.predict(X_test)
 
     print(f"Évaluation sur {len(X_test)} avis ({source})\n")

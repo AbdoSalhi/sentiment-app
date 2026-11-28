@@ -51,11 +51,23 @@ def predict(texte: str) -> Prediction:
 
 
 def main() -> int:
-    if len(sys.argv) < 2:
-        print(__doc__)
-        return 2
-    resultat = predict(" ".join(sys.argv[1:]))
-    print(f"{resultat['label']} (confiance {resultat['score']:.0%})")
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--registre', action='store_true')
+    parser.add_argument('textes', nargs='+')
+    args = parser.parse_args()
+    if args.registre:
+        import mlflow.sklearn
+        try:
+            from .tracking import configurer
+        except ImportError:
+            from tracking import configurer
+        configurer()
+        modele = mlflow.sklearn.load_model('models:/sentiment@champion')
+    else:
+        modele = charger_modele()
+    for texte, label in zip(args.textes, modele.predict(args.textes)):
+        print(f'{label}\t{texte}')
     return 0
 
 
