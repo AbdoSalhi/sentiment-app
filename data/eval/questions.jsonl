@@ -1,0 +1,15 @@
+{"question": "Quelle commande télécharge le modèle de langage ?", "sources": ["TP7_guide_fourni.md"], "sections": ["TP7, étape 0"], "mots_cles": ["ollama", "pull"], "hors_corpus": false}
+{"question": "Quel modèle de langage de référence utilise le TP7 ?", "sources": ["TP7_guide_fourni.md"], "sections": ["TP7, étape 0"], "mots_cles": ["qwen2.5:3b"], "hors_corpus": false}
+{"question": "Quel modèle utiliser si la mémoire est insuffisante ?", "sources": ["TP7_guide_fourni.md"], "sections": ["TP7, étape 0"], "mots_cles": ["llama3.2:1b"], "hors_corpus": false}
+{"question": "Quelle est la taille maximale des chunks et leur chevauchement ?", "sources": ["TP7_guide_fourni.md"], "sections": ["T4"], "mots_cles": ["150", "20"], "hors_corpus": false}
+{"question": "Pourquoi utiliser upsert lors de la réingestion ?", "sources": ["TP7_guide_fourni.md"], "sections": ["T4"], "mots_cles": ["doublon"], "hors_corpus": false}
+{"question": "Quelles sont les trois barrières de l'abstention ?", "sources": ["TP7_guide_fourni.md"], "sections": ["T6"], "mots_cles": ["seuil", "citations"], "hors_corpus": false}
+{"question": "Quel suffixe faut-il à LLM_BASE_URL ?", "sources": ["TP7_guide_fourni.md"], "sections": ["TP7, T0"], "mots_cles": ["/v1"], "hors_corpus": false}
+{"question": "À quoi sert le profil tracking ?", "sources": ["TP6_guide_fourni.md"], "sections": ["T11"], "mots_cles": ["MLflow"], "hors_corpus": false}
+{"question": "Quel résultat attend-on du test de réception Docker ?", "sources": ["TP6_guide_fourni.md"], "sections": ["T12"], "mots_cles": ["9/9"], "hors_corpus": false}
+{"question": "Pourquoi copier les dépendances avant le code dans Dockerfile ?", "sources": ["TP6_guide_fourni.md"], "sections": ["T5"], "mots_cles": ["cache"], "hors_corpus": false}
+{"question": "Combien de paramètres compte le modèle GPT-4 ?", "sources": [], "sections": [], "mots_cles": [], "hors_corpus": true}
+{"question": "Quelle est la capitale de l’Australie ?", "sources": [], "sections": [], "mots_cles": [], "hors_corpus": true}
+{"question": "Quelle note ai-je obtenue au TP3 ?", "sources": [], "sections": [], "mots_cles": [], "hors_corpus": true}
+{"question": "Quel est le prix du billet Casablanca Paris demain ?", "sources": [], "sections": [], "mots_cles": [], "hors_corpus": true}
+{"question": "Comment déployer un cluster Kubernetes de production ?", "sources": [], "sections": [], "mots_cles": [], "hors_corpus": true}

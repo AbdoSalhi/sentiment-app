@@ -56,3 +56,10 @@ mlflow.db-*
 # Fichiers temporaires de rendu du compte rendu
 docs/tp5/tp5-page-*.png
 docs/tp5/*.log
+
+# TP7 : corpus versionné, index régénérable
+!data/corpus/
+!data/corpus/**
+!data/eval/
+!data/eval/**
+data/chroma/

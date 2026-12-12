@@ -18,6 +18,7 @@ from api.model import MODEL_NAME, SentimentClassifier, SentimentPrediction
 from api.schemas import HealthResponse, PredictRequest, PredictResponse
 from api.securite import lire_cles
 from api.v1 import router
+from api.rag_router import router as rag_router
 
 load_dotenv()
 
@@ -31,6 +32,10 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     logger.info("%d clé(s) d'API configurée(s)", len(app.state.api_keys))
     app.state.model = SentimentClassifier()
     logger.info("Modèle chargé avec succès : %s", MODEL_NAME)
+    app.state.rag = None
+    if os.getenv("RAG_ENABLED", "0") == "1":
+        from rag.generate import RagPipeline
+        app.state.rag = RagPipeline()
     try:
         yield
     finally:
@@ -79,6 +84,7 @@ app.add_middleware(
     allow_headers=["Content-Type", "X-API-Key"],
 )
 app.include_router(router)
+app.include_router(rag_router)
 
 
 @app.exception_handler(StarletteHTTPException)

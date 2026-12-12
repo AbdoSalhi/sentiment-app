@@ -1,3 +1,5 @@
+> **Nouvelle vérification du 12 décembre 2026 sur cette archive.** Les résultats Docker ci-dessous sont historiques et ne sont pas reproduits sur ce poste : Docker Desktop est absent. Le dossier n'a pas de `.git` ni de modèle au départ. Un modèle de démonstration a été recréé avec les scripts existants. Les 8 contrôles locaux TP6 passent. Les tests HTTP sont bloqués ici par les restrictions sur les sockets Windows ; les expériences Docker, MLflow et la publication restent à valider. Voir `VERIFICATION_TP6.md`.
+
 # TP6 — Conteneurisation et Docker Compose
 
 Date : 12 décembre 2026. Travail réalisé sur Windows/PowerShell.

@@ -6,6 +6,7 @@ WORKDIR /app
 COPY requirements-api.txt .
 RUN pip install -r requirements-api.txt
 COPY api ./api
+COPY rag/__init__.py rag/schemas.py ./rag/
 COPY src/__init__.py src/predict.py ./src/
 USER appuser
 EXPOSE 8000

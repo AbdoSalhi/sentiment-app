@@ -13,6 +13,7 @@ RUN useradd --create-home --uid 10001 appuser
 WORKDIR /app
 COPY --from=builder /opt/venv /opt/venv
 COPY api ./api
+COPY rag/__init__.py rag/schemas.py ./rag/
 COPY src/__init__.py src/predict.py ./src/
 USER appuser
 EXPOSE 8000
