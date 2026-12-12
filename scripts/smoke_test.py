@@ -1,8 +1,8 @@
 """TP6 acceptance checks. Run with the project's virtual environment."""
 import argparse
 import os
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 import httpx
 from dotenv import load_dotenv
