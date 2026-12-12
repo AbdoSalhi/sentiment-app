@@ -24,8 +24,9 @@ def test_cycle_de_vie():
 
 
 def test_demarrage_sans_modele(monkeypatch, tmp_path):
+    monkeypatch.delenv("MODEL_PATH", raising=False)
     monkeypatch.setattr(predictor, "MODELE", tmp_path / "absent.joblib")
-    with pytest.raises(FileNotFoundError, match="sentiment.joblib absent"), TestClient(app):
+    with pytest.raises(FileNotFoundError, match=r"absent\.joblib absent"), TestClient(app):
         pytest.fail("Le démarrage devait échouer")
 
 
