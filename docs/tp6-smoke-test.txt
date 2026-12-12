@@ -1,0 +1,10 @@
+OK 1: Compose services ready
+OK 2: API health
+OK 3: Model loaded
+OK 4: Prediction
+OK 5: Prediction
+OK 6: Empty text rejected
+OK 7: Streamlit health
+OK 8: Non-root API
+OK 9: No .env in image
+Result: 9/9 checks passed

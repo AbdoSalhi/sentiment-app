@@ -6,12 +6,14 @@ Usage :
   >>> from predict import predict ; predict("texte")
 """
 from functools import lru_cache
+import logging
+import os
 from pathlib import Path
 from typing import Literal, Protocol, TypedDict, cast
 
 import joblib
 
-MODELE = Path(__file__).resolve().parents[1] / "models" / "sentiment.joblib"
+MODELE = Path(os.getenv("MODEL_PATH", str(Path(__file__).resolve().parents[1] / "models" / "sentiment.joblib")))
 
 
 class Prediction(TypedDict):
@@ -30,9 +32,12 @@ class ModelPipeline(Protocol):
 @lru_cache(maxsize=1)
 def charger_modele() -> ModelPipeline:
     """Chargé une seule fois par processus, pas à chaque appel."""
-    if not MODELE.exists():
-        raise FileNotFoundError("models/sentiment.joblib absent : lancez python src/train.py")
-    return cast(ModelPipeline, joblib.load(MODELE))
+    chemin = Path(os.getenv("MODEL_PATH", str(MODELE)))
+    if not chemin.exists():
+        raise FileNotFoundError(f"{chemin} absent : lancez python src/train.py")
+    modele = cast(ModelPipeline, joblib.load(chemin))
+    logging.getLogger("uvicorn.error").info("Modèle chargé depuis %s", chemin)
+    return modele
 
 
 def predict(texte: str) -> Prediction:
