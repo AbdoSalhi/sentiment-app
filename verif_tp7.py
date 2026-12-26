@@ -1,9 +1,11 @@
 """Prérequis locaux : aucun téléchargement automatique."""
 import importlib.util
 import shutil
-from pathlib import Path
 import sys
-from llm.client import LLMConfig, LLMClient
+from pathlib import Path
+
+from llm.client import LLMClient, LLMConfig
+
 
 def main():
     results = []

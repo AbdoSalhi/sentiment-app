@@ -1,7 +1,9 @@
 """Compléter .env sans écraser la configuration existante ni afficher ses secrets."""
 import secrets
 from pathlib import Path
+
 from dotenv import dotenv_values
+
 ROOT = Path(__file__).resolve().parents[1]
 path = ROOT / ".env"
 existing = dotenv_values(path) if path.exists() else {}

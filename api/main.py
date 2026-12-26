@@ -15,10 +15,10 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from api.model import MODEL_NAME, SentimentClassifier, SentimentPrediction
+from api.rag_router import router as rag_router
 from api.schemas import HealthResponse, PredictRequest, PredictResponse
 from api.securite import lire_cles
 from api.v1 import router
-from api.rag_router import router as rag_router
 
 load_dotenv()
 

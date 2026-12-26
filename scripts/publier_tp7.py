@@ -75,7 +75,7 @@ def main():
             run(["git", "apply", "--check", str(patch_file)], destination)
             prepared.append((url, destination, patch_file, changed))
     # All repositories are checked before any publication.
-    for url, destination, patch_file, changed in prepared:
+    for _url, destination, patch_file, changed in prepared:
         run(["git", "apply", str(patch_file)], destination)
         run(["git", "add", "--", *changed], destination)
         staged = run(["git", "diff", "--cached", "--name-only"], destination, capture=True).stdout.splitlines()
@@ -92,4 +92,4 @@ if __name__ == "__main__":
     try:
         main()
     except (subprocess.CalledProcessError, RuntimeError) as exc:
-        raise SystemExit(f"Publication arrêtée : {exc}. Aucun push forcé ; consulter les lignes PUBLIE pour les éventuels succès partiels.")
+        raise SystemExit(f"Publication arrêtée : {exc}. Aucun push forcé ; consulter les lignes PUBLIE pour les éventuels succès partiels.") from exc

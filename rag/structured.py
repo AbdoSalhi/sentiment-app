@@ -1,8 +1,13 @@
 import json
+from typing import Any
+
 from pydantic import ValidationError
+
+from llm.client import LLMClient
 from rag.schemas import RagAnswer
 
-def ask_structured(client, messages, trace=None):
+
+def ask_structured(client: LLMClient, messages: list[dict[str, str]], trace: list[dict[str, Any]] | None = None) -> RagAnswer:
     messages = list(messages) + [{"role": "system", "content":
         "Réponds uniquement en JSON conforme à ce schéma : " + json.dumps(RagAnswer.model_json_schema(), ensure_ascii=False)}]
     for attempt in range(2):
@@ -17,3 +22,5 @@ def ask_structured(client, messages, trace=None):
                 raise
             messages += [{"role": "assistant", "content": raw},
                          {"role": "user", "content": "Corrige uniquement ces erreurs : " + str(exc)}]
+
+    raise RuntimeError("Structured generation exhausted its attempts")

@@ -1,7 +1,9 @@
 import sys
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rag.retrieve import embedding_model
+
 PHRASES = ["Comment démarrer le serveur MLflow ?", "Lancer l'interface de suivi des expériences",
            "Construire l'image Docker de l'API", "docker compose up --build", "Recette de la tarte aux pommes"]
 PERSONNELLES = ["Comment créer une image Docker ?", "Construire une image avec docker build",

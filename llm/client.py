@@ -2,8 +2,11 @@
 import os
 import time
 from dataclasses import dataclass
+from typing import Any, Self
 from urllib.parse import urlparse
+
 from dotenv import load_dotenv
+
 
 @dataclass
 class LLMConfig:
@@ -15,11 +18,11 @@ class LLMConfig:
     timeout: float = 120
 
     @property
-    def local(self):
+    def local(self) -> bool:
         return urlparse(self.base_url).hostname in {"localhost", "127.0.0.1", "::1"}
 
     @classmethod
-    def from_env(cls):
+    def from_env(cls) -> Self:
         load_dotenv()
         cfg = cls(os.getenv("LLM_BASE_URL", cls.base_url), os.getenv("LLM_API_KEY", "ollama"),
                   os.getenv("LLM_MODEL", cls.model), float(os.getenv("LLM_TEMPERATURE", "0")),
@@ -29,12 +32,12 @@ class LLMConfig:
         return cfg
 
 class LLMClient:
-    def __init__(self, config=None):
+    def __init__(self, config: LLMConfig | None = None) -> None:
         self.config = config or LLMConfig.from_env()
         if not self.config.local:
             raise ValueError("Serveur distant interdit dans ce TP local")
 
-    def chat(self, messages, json_mode=False):
+    def chat(self, messages: list[dict[str, str]], json_mode: bool = False) -> dict[str, Any]:
         import httpx
         from openai import OpenAI
         start = time.perf_counter()

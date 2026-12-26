@@ -3,8 +3,10 @@ import hashlib
 import os
 import re
 from pathlib import Path
+
 from rag.chunking import chunk_document
 from rag.retrieve import ROOT, Retriever
+
 
 def ingest(corpus=None, directory=None, vider=False, mots_max=None, model=None):
     retriever = Retriever(directory, model)

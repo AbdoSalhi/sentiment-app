@@ -2,12 +2,14 @@
 import json
 import socket
 from types import SimpleNamespace
+
 import pytest
-from pydantic import ValidationError
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
+
 from api.rag_router import router
-from llm.client import LLMConfig, LLMClient
+from llm.client import LLMClient, LLMConfig
 from rag.chunking import chunk_document
 from rag.generate import RagPipeline, verifier_citations
 from rag.retrieve import Hit
@@ -110,6 +112,51 @@ def test_api_non_preparee_503():
     app.include_router(router)
     with TestClient(app) as client:
         assert client.get("/v1/rag/stats").status_code == 503
+
+
+def test_backend_failure_returns_safe_503(monkeypatch):
+    app = FastAPI()
+    app.state.rag = pipeline()
+    app.include_router(router)
+
+    def fail(*args, **kwargs):
+        raise RuntimeError("private backend detail")
+
+    monkeypatch.setattr(app.state.rag, "ask", fail)
+    with TestClient(app) as client:
+        response = client.post("/v1/rag/ask", json={"question": "Docker ?"})
+        assert response.status_code == 503
+        assert "private backend detail" not in response.text
+
+
+def test_unprepared_ask_returns_503():
+    app = FastAPI()
+    app.include_router(router)
+    with TestClient(app) as client:
+        assert client.post("/v1/rag/ask", json={"question": "Docker ?"}).status_code == 503
+
+
+def test_standalone_rag_lifecycle(monkeypatch):
+    from api import rag_main
+
+    prepared = pipeline()
+    monkeypatch.setattr(rag_main, "RagPipeline", lambda: prepared)
+    with TestClient(rag_main.app) as client:
+        assert rag_main.app.state.rag is prepared
+        assert client.get("/v1/rag/stats").json()["chunks"] == 1
+    assert rag_main.app.state.rag is None
+
+
+def test_combined_api_enables_rag(monkeypatch):
+    import rag.generate
+    from api.main import app
+
+    prepared = pipeline()
+    monkeypatch.setenv("RAG_ENABLED", "1")
+    monkeypatch.setattr(rag.generate, "RagPipeline", lambda: prepared)
+    with TestClient(app) as client:
+        assert app.state.rag is prepared
+        assert client.get("/v1/rag/stats").status_code == 200
 
 def test_configuration_refuse_serveur_distant():
     with pytest.raises(ValueError):

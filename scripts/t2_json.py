@@ -1,8 +1,10 @@
 import sys
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from llm.client import LLMClient
 from rag.structured import ask_structured
+
 trace = []
 try:
     answer = ask_structured(LLMClient(), [{"role": "user", "content":

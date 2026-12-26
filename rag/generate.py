@@ -1,16 +1,20 @@
 import os
 import time
+from typing import Any
+
 from pydantic import ValidationError
+
 from llm.client import LLMClient
 from rag.prompts import messages
-from rag.retrieve import Retriever
+from rag.retrieve import Hit, Retriever
 from rag.schemas import RagAnswer
 from rag.structured import ask_structured
 
-def abstention(message="Le cours ne semble pas traiter cette question."):
+
+def abstention(message: str = "Le cours ne semble pas traiter cette question.") -> RagAnswer:
     return RagAnswer(reponse=message, citations=[], confiance=0, hors_corpus=True)
 
-def verifier_citations(answer, hits):
+def verifier_citations(answer: RagAnswer, hits: list[Hit]) -> tuple[RagAnswer, int]:
     valid = [c for c in answer.citations if any(c.source == h.source and c.section == h.section
               and " ".join(c.extrait.split()) in " ".join(h.text.split()) for h in hits)]
     rejected = len(answer.citations)-len(valid)
@@ -19,15 +23,16 @@ def verifier_citations(answer, hits):
     return answer, rejected
 
 class RagPipeline:
-    def __init__(self, retriever=None, client=None, seuil=None):
+    def __init__(self, retriever: Retriever | None = None, client: LLMClient | None = None, seuil: float | None = None) -> None:
         self.retriever = retriever if retriever is not None else Retriever()
         self.client = client if client is not None else LLMClient()
         self.seuil = float(os.getenv("RAG_SEUIL", "0.60")) if seuil is None else seuil
 
-    def ask(self, question, k=4, tp=None):
+    def ask(self, question: str, k: int = 4, tp: str | None = None) -> dict[str, Any]:
         start = time.perf_counter()
         hits = self.retriever.search(question, k=k, tp=tp)
-        called, rejected, error = False, 0, None
+        called, rejected = False, 0
+        error: str | None = None
         answer = abstention()
         if hits and hits[0].score >= self.seuil:
             called = True

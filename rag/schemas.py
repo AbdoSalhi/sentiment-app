@@ -1,4 +1,7 @@
+from typing import Self
+
 from pydantic import BaseModel, ConfigDict, Field, model_validator
+
 
 class Citation(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
@@ -14,7 +17,7 @@ class RagAnswer(BaseModel):
     hors_corpus: bool
 
     @model_validator(mode="after")
-    def coherence(self):
+    def coherence(self) -> Self:
         if self.hors_corpus and self.citations:
             raise ValueError("Une abstention ne cite rien")
         if not self.hors_corpus and not self.citations:
@@ -27,7 +30,7 @@ class AskRequest(BaseModel):
     tp: str | None = Field(default=None, pattern=r"^(TP[0-9]+|AUTRE)$")
 
     @model_validator(mode="after")
-    def non_vide(self):
+    def non_vide(self) -> Self:
         if len(self.question.strip()) < 3:
             raise ValueError("Question trop courte")
         return self
