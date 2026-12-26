@@ -63,3 +63,6 @@ docs/tp5/*.log
 !data/eval/
 !data/eval/**
 data/chroma/
+.venv-rag/
+data/rag_documents/
+data/chroma-dashboard/

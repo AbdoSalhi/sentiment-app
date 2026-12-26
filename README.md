@@ -123,6 +123,19 @@ hébergée et joignable ; une API sur localhost ne suffit pas.
 Les rapports `docs/semaine2.md` à `docs/semaine5.md` décrivent les anciennes
 séances. L'état présent est détaillé dans `docs/verification-manuel-v1.1.md`.
 
+## Tableau de bord documentaire RAG
+
+Le [tableau de bord RAG](docs/DASHBOARD_RAG.md) utilise le kit étudiant TP7 fourni.
+Il permet d'importer des PDF, Markdown et fichiers texte, de gérer leurs passages
+dans l'index et de poser des questions avec citations. Démarrage :
+
+```powershell
+.venv-rag/Scripts/python.exe -m streamlit run ui/rag_dashboard.py --server.address=127.0.0.1 --server.port=8502 --browser.gatherUsageStats=false
+```
+
+Interface : http://localhost:8502. Voir le guide pour l'installation isolée et
+le téléchargement initial du modèle d'embedding.
+
 ## Membres
 
 | Nom | GitHub |

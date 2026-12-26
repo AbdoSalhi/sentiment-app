@@ -1,5 +1,6 @@
 """Page Streamlit : python -m streamlit run ui/app.py."""
 
+import os
 import sys
 from pathlib import Path
 
@@ -13,6 +14,9 @@ from ui import client
 st.set_page_config(page_title="Analyse de sentiment", page_icon="💬", layout="centered")
 st.title("Analyse de sentiment des avis")
 st.write("Analysez un avis client ou importez un fichier pour traiter plusieurs avis.")
+st.sidebar.link_button("Bibliothèque et assistant RAG",
+                       os.getenv("RAG_DASHBOARD_URL", "http://localhost:8502"),
+                       use_container_width=True)
 
 with client.creer_session() as session:
     etat = client.sante(session)
